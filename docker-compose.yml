@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: pmops-triage-pg
+    environment:
+      POSTGRES_DB: pmops_triage
+      POSTGRES_USER: pmops
+      POSTGRES_PASSWORD: pmops_dev_password
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pmops -d pmops_triage"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - pmops_pgdata:/var/lib/postgresql/data
+
+volumes:
+  pmops_pgdata:
