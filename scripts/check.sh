@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-uv run ruff check src tests
-uv run mypy src tests
+uv run ruff check .
+uv run mypy app tests
 uv run pytest -q
