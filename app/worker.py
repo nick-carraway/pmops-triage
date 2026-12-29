@@ -81,7 +81,7 @@ async def drain_outbox_batch(
 
         try:
             await handler(outbox_id, event_type, payload)
-        except Exception as exc:  # narrow in production to transport/client errors
+        except (OSError, TimeoutError, RuntimeError, ValueError) as exc:
             async with session.begin():
                 await session.execute(
                     text("SELECT set_config('app.tenant_id', :tenant_id, true)"),
