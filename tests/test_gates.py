@@ -5,8 +5,8 @@ import hashlib
 import hmac
 import json
 from dataclasses import dataclass
-from typing import cast
 from datetime import date
+from typing import cast
 from uuid import UUID, uuid4
 
 import pytest
