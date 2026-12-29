@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import random
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Awaitable, Callable, Literal, TypeVar
+from typing import Literal, TypeVar
 
 T = TypeVar("T")
 CircuitState = Literal["closed", "open", "half_open"]
@@ -61,7 +62,7 @@ async def run_with_jittered_retry(
     for attempt in range(1, max_attempts + 1):
         try:
             return await operation()
-        except Exception as exc:
+        except (OSError, TimeoutError, RuntimeError) as exc:
             last_exc = exc
             if attempt >= max_attempts:
                 break

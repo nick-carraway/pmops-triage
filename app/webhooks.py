@@ -93,7 +93,7 @@ async def receive_email_webhook(
     request: Request,
     x_signature_256: str | None = Header(default=None),
 ) -> dict[str, Any]:
-    raw_body = await request.body()
+    _ = await request.body()
     raise HTTPException(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,
         detail=f"wire AsyncSession dependency for tenant {tenant_id} (sig={bool(x_signature_256)})",

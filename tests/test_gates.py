@@ -12,7 +12,7 @@ import pytest
 
 from app.resilience import CircuitBreaker, run_with_jittered_retry, verify_rag_clauses
 from app.schemas import IntakePayload, SchemaDriftConflictError, adapt_vendor_payload
-from app.triage import evaluate_triage_gate
+from app.triage import LeaseRecord, evaluate_triage_gate
 from app.webhooks import verify_hmac_signature
 
 
@@ -27,7 +27,7 @@ class FakeRepo:
     def __init__(self, rows: list[FakeLease]) -> None:
         self._rows = rows
 
-    def find_lease_matches(self, *, tenant_id: UUID, lease_uuid: UUID) -> list[FakeLease]:
+    def find_lease_matches(self, *, tenant_id: UUID, lease_uuid: UUID) -> list[LeaseRecord]:
         _ = (tenant_id, lease_uuid)
         return self._rows
 
