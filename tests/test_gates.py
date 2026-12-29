@@ -9,11 +9,11 @@ from datetime import date
 from uuid import UUID, uuid4
 
 import pytest
-from app.resilience import CircuitBreaker, run_with_jittered_retry, verify_rag_clauses
-from app.webhooks import verify_hmac_signature
 
+from app.resilience import CircuitBreaker, run_with_jittered_retry, verify_rag_clauses
 from app.schemas import IntakePayload, SchemaDriftConflictError, adapt_vendor_payload
 from app.triage import evaluate_triage_gate
+from app.webhooks import verify_hmac_signature
 
 
 @dataclass(frozen=True)
