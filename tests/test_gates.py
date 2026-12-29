@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 from dataclasses import dataclass
+from typing import cast
 from datetime import date
 from uuid import UUID, uuid4
 
@@ -29,7 +30,7 @@ class FakeRepo:
 
     def find_lease_matches(self, *, tenant_id: UUID, lease_uuid: UUID) -> list[LeaseRecord]:
         _ = (tenant_id, lease_uuid)
-        return self._rows
+        return cast(list[LeaseRecord], list(self._rows))
 
 
 def test_hmac_rejects_bad_signature_and_accepts_valid_raw_bytes() -> None:
